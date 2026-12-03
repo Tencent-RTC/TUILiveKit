@@ -7,6 +7,7 @@ import { LeaveLiveGuard } from './LeaveLiveGuard';
 import { LiveIdQuerySync } from './LiveIdQuerySync';
 import { RoutePath } from './routePath';
 import { logout } from '../utils/login';
+import { useUploadCover } from '../utils/uploadCover';
 
 export { RoutePath };
 
@@ -19,6 +20,24 @@ function RequireLogin({ children }: { children: ReactNode }) {
     return children;
   }
   return <Navigate to={`${RoutePath.Login}?from=${encodeURIComponent(pathname + search)}`} replace />;
+}
+
+function LivePusherRoute() {
+  const uploadCover = useUploadCover();
+  return (
+    <LivePusher
+      logoUrl={logoUrl}
+      brandName="LiveKit"
+      getWatchLink={liveId => new URL(router.createHref({ pathname: RoutePath.LivePlayer, search: `?liveId=${encodeURIComponent(liveId)}` }), window.location.href).href}
+      uploadCover={uploadCover}
+      onLeave={() => router.navigate(RoutePath.LiveList)}
+      languageSwitchable
+      onLogout={async () => {
+        await logout();
+        await router.navigate(RoutePath.Login);
+      }}
+    />
+  );
 }
 
 export const router = createHashRouter([{
@@ -36,6 +55,7 @@ export const router = createHashRouter([{
         brandName="LiveKit"
         onStartLive={() => router.navigate(RoutePath.LivePusher)}
         onLiveRoomClick={liveInfo => router.navigate({ pathname: RoutePath.LivePlayer, search: `?liveId=${liveInfo.liveId}` })}
+        onPreloadEvent={event => console.info('[live-preview]', event.name, event.liveId, event.reason ?? '', event.durationMs ?? '')}
         languageSwitchable
         onLogout={async () => {
           await logout();
@@ -50,17 +70,7 @@ export const router = createHashRouter([{
     <RequireLogin>
       <LeaveLiveGuard>
         <LiveIdQuerySync>
-          <LivePusher
-            logoUrl={logoUrl}
-            brandName="LiveKit"
-            getWatchLink={liveId => new URL(router.createHref({ pathname: RoutePath.LivePlayer, search: `?liveId=${encodeURIComponent(liveId)}` }), window.location.href).href}
-            onLeave={() => router.navigate(RoutePath.LiveList)}
-            languageSwitchable
-            onLogout={async () => {
-              await logout();
-              await router.navigate(RoutePath.Login);
-            }}
-          />
+          <LivePusherRoute />
         </LiveIdQuerySync>
       </LeaveLiveGuard>
     </RequireLogin>
