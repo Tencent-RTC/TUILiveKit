@@ -4,6 +4,20 @@
 
 ---
 
+## [6.6.10] - 2026-12-03
+
+### Feat
+
+- Live cover upload is supported: the upload service address is injected through the build-time variable `VITE_UPLOAD_SERVER_BASE_URL` (see `.env.example`), and upload is enabled only after the service is reachable.
+- During auto login, the login page shows a welcome-back avatar, the user name (UserID mode only), and an animated status; after success, the avatar turns into a check mark before navigating. If auto login fails, the page falls back to manual login.
+- The login page language switch is now a dropdown, matching the host and audience pages.
+- The live list logs preview preload events to the console; on mobile, the live list no longer shows the logo and brand name.
+
+### Changed
+
+- Upgraded to LiveKit 6.6.10 and tuikit-atomicx-vue3 6.7.7; see the kit changelog for cover upload, quoted barrage, share poster, and other changes.
+- `.gitignore` ignores all `.env` files except `.env.example`.
+
 ## [6.6.9] - 2026-11-27
 
 ### Feat
