@@ -3,6 +3,7 @@
     :logo-url="logoUrl"
     brand-name="LiveKit"
     :get-watch-link="getWatchLink"
+    :upload-cover="uploadCover"
     @leave="handleLeave"
     @logout="handleLogout"
     language-switchable
@@ -18,6 +19,7 @@ import { LivePusher } from '@tencentcloud/livekit-web-vue3';
 import { RoutePath } from '../../router/routePath';
 import { saveLanguage } from '../../utils/language';
 import { logout } from '../../utils/login';
+import { uploadCover } from '../../utils/uploadCover';
 
 const logoUrl = new URL('../../assets/logo.svg', import.meta.url).href;
 
