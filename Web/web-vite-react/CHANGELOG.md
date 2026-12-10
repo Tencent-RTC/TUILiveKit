@@ -4,6 +4,22 @@
 
 ---
 
+## [6.6.11] - 2026-12-10
+
+### Feat
+
+- On mobile, returning from a live room to the live list keeps its state (Grid or Preview tab and browsing position), and swiping between rooms no longer adds history entries.
+- The login page validates the userID: only letters, digits, and underscores, 1–20 characters; invalid input shows a hint and cannot be submitted.
+- The live list logs preview preload events to the console.
+
+### Changed
+
+- Upgraded to LiveKit 6.6.11 and tuikit-atomicx-react 6.4.10; see the kit changelog for device selection, preview and swipe playback, co-host PK, and other changes.
+
+### Fixed
+
+- Fixed the mobile login page bottom bar being wider than the screen.
+
 ## [6.6.10] - 2026-12-03
 
 ### Feat

@@ -1,0 +1,13 @@
+.live-list-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+// Both pages fill the shell and stack on top of each other; the hidden list must not push the room page down.
+.live-list-shell-page {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
