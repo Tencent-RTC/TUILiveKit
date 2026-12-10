@@ -388,7 +388,9 @@ $e-io: cubic-bezier(0.45, 0, 0.25, 1);
       display: none;
     }
 
+    // border-box keeps the 22px side padding inside 100%; content-box made the bar 44px wider than the screen.
     .auth-top {
+      box-sizing: border-box;
       width: 100%;
       height: 58px;
       padding: 0 22px;
