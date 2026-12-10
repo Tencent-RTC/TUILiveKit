@@ -21,6 +21,8 @@ import { logout } from '../../utils/login';
 import type { LiveInfo } from 'tuikit-atomicx-vue3';
 import type { PreloadEventInfo } from '@tencentcloud/livekit-web-vue3';
 
+defineOptions({ name: 'LiveListView' });
+
 const logoUrl = new URL('../../assets/logo.svg', import.meta.url).href;
 
 const router = useRouter();
