@@ -4,6 +4,12 @@
 
 ---
 
+## [6.6.12] - 2026-12-11
+
+### Changed
+
+- Upgraded to LiveKit 6.6.12: AI noise reduction for H5 hosts and improved gift combos. See the Kit changelog for details.
+
 ## [6.6.11] - 2026-12-10
 
 ### Feat
