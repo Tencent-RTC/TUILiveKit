@@ -25,6 +25,7 @@ export function LivePlayerView() {
       liveId={liveId}
       languageSwitchable
       onLeave={leave}
+      onStartLive={() => navigate(RoutePath.LivePusher, { replace: true })}
       onLiveRoomClick={liveInfo => navigate({ pathname: RoutePath.LivePlayer, search: `?liveId=${encodeURIComponent(liveInfo.liveId)}` }, { replace: true })}
       onLogout={async () => {
         await logout();
