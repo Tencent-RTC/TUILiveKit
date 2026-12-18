@@ -4,6 +4,22 @@
 
 ---
 
+## [6.6.14] - 2026-12-17
+
+### Changed
+
+- Upgraded to LiveKit 6.6.14. See the Kit changelog for details.
+
+## [6.6.13] - 2026-12-16
+
+### Changed
+
+- Upgraded to LiveKit 6.6.13 and tuikit-atomicx-react 6.5.1: push templates, 802 co-host connection and PK, and more. See the Kit changelog for details.
+
+### Fixed
+
+- Fixed Vite resolving dependencies from an ancestor `node_modules`, which could pick the wrong version during local linking.
+
 ## [6.6.12] - 2026-12-11
 
 ### Changed
