@@ -3,6 +3,7 @@
     :live-id="liveId"
     @leave="handleLeave"
     @live-room-click="handleLiveRoomClick"
+    @start-live="router.replace(RoutePath.LivePusher)"
     @logout="handleLogout"
     language-switchable
     @language-change="saveLanguage"
