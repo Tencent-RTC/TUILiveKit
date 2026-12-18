@@ -12,14 +12,17 @@ const LINKED_DEPS = [
   'tuikit-atomicx-vue3/live',
   '@tencentcloud/uikit-base-component-vue3',
   '@tencentcloud/uikit-base-widget-vue3',
-  '@tencentcloud/tuiroom-engine-js',
+  // Resolve from tuikit-atomicx-vue3, not the demo root: the demo doesn't depend on the engine directly,
+  // so a root lookup can fall through to a stray ancestor node_modules copy (e.g. ~/node_modules).
+  'tuikit-atomicx-vue3 > @tencentcloud/tuiroom-engine-js',
 ];
 
 function linkedDepsFingerprint(): string {
   const hash = createHash('md5');
   const packageDirs = new Set<string>();
   for (const dep of LINKED_DEPS) {
-    const name = dep.split('/').slice(0, dep.startsWith('@') ? 2 : 1).join('/');
+    const id = dep.split('>').pop()!.trim();
+    const name = id.split('/').slice(0, id.startsWith('@') ? 2 : 1).join('/');
     const dir = [
       resolve(__dirname, 'node_modules', name),
       resolve(__dirname, 'node_modules/tuikit-atomicx-vue3/node_modules', name),
